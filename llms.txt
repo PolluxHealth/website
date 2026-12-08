@@ -1,0 +1,27 @@
+# Pollux Health
+
+> Pollux Health Inc. is building Pollux, a personal health advocate: a living digital twin of one person's health. Pollux is designed to bring a person's health records, device readings and other health information into one place, explain it in plain language, and help that person and their physician spot changes early. Pollux is in development and is not yet available. A private beta is being prepared and will open by invitation.
+
+## Key facts
+
+- Company: Pollux Health Inc., an independent, privately held Florida corporation founded in 2026 and based in Naples, Florida, United States.
+- Product: Pollux, a personal health advocate app for adults aged 18 and over in the United States. A children's version is planned to follow on a parent's plan. Status: in development, not yet available.
+- What it is designed to do: connect a person's own records (doctor's portals, lab results, scans, pharmacy), home devices (watch, ring, blood pressure cuff, scale, glucose monitor) and other sources; show them on a body map called the Atlas, system by system, against the person's own normal; flag changes for review by the person and their physician; prepare a short brief and questions for the next visit; offer wellness coaching; and review insurance benefits so the person knows what their plan already covers.
+- What it does not do: Pollux does not diagnose, treat or give medical advice. It never sets a dose and never tells anyone to start or stop a medicine. It does not replace a clinician. Flags are raised by fixed rules built to be signed off by clinicians, not by an AI model acting alone. Pollux identifies; the physician decides.
+- Principles: members own their record; member data is never sold; no advertising; records are never used to price or underwrite anyone; insurers never see a member's record.
+- Works with patient portals such as MyChart through the access every patient already has. Pollux Health is not affiliated with or endorsed by Epic.
+- Name: Pollux is the brighter of the twin stars. In the old story of Castor and Pollux, he is the twin who shared what he had.
+- Pricing: to be announced with the beta.
+
+## Pages
+
+- [Home](https://pollux.health/): what Pollux is, how it works, the Atlas, the coach, early signals, principles, questions and answers, and the beta list.
+- [Privacy notice](https://pollux.health/privacy.html): what the website collects and why.
+- [Consumer Health Data Privacy Policy](https://pollux.health/consumer-health-data.html): how the website handles consumer health data under Washington, Nevada and Connecticut law.
+
+## Contact
+
+- Beta list: beta@pollux.health
+- Investor inquiries: investors@pollux.health
+- Privacy: privacy@pollux.health
+- General: hello@pollux.health
