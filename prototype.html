@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="canonical" href="https://pollux.health/prototype.html">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#080617">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Manrope-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CormorantGaramond-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var n=navigator;if(n.globalPrivacyControl||n.doNotTrack==='1'||window.doNotTrack==='1')return;var s=document.createElement('script');s.defer=true;s.src='https://cloud.umami.is/script.js';s.setAttribute('data-website-id','960c1f66-19bb-4746-966e-9ccfae80454d');s.setAttribute('data-domains','pollux.health,www.pollux.health');document.head.appendChild(s)})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%224%22 fill=%22%23C9D8FF%22/%3E%3Ccircle cx=%2222%22 cy=%2222%22 r=%229%22 fill=%22%23F0A55A%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Pollux prototype · Pollux Health</title>
+<meta name="description" content="A working prototype of the Pollux member app, open by invitation. It runs on invented members only.">
+
+<style>
+:root{color-scheme:dark;--bg:#080617;--deep:#141137;--deep2:#0F0B2B;--line:#2E2A62;--amber:#F0A55A;--ice:#C9D8FF;--star:#F3F0EA;--haze:#9AA6C3;--text:#D3DBEE;--violet:#9C7BFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--amber)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band.alt{background:linear-gradient(180deg,var(--deep2),var(--bg))}
+.wrap{max-width:1080px;margin:0 auto}
+nav{border-bottom:1px solid var(--line);padding:14px max(5vw,16px);padding-top:calc(14px + env(safe-area-inset-top,0px))}
+nav .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mark{font-family:Jost,sans-serif;font-weight:300;letter-spacing:.42em;color:var(--star);text-decoration:none;font-size:17px;display:flex;align-items:center;gap:12px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--star);line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.4vw,68px)}
+h2{font-size:clamp(28px,3vw,36px)}
+h3{font-size:24px}
+p{margin:0}
+p,li{max-width:66ch}
+ul{padding-left:22px;margin:0}
+li{margin-bottom:8px}
+.eyebrow{color:#D9CEFF;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.lede{font-size:19px;margin-top:18px;max-width:58ch}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{font-size:14px;color:#D9CEFF;border:1px solid rgba(156,123,255,.4);background:rgba(156,123,255,.08);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px);display:grid;gap:14px;align-content:start}
+.glow{border:1px solid transparent;background:linear-gradient(var(--deep),var(--deep)) padding-box,linear-gradient(140deg,rgba(240,165,90,.8),rgba(229,72,77,.45) 28%,rgba(156,123,255,.4) 62%,rgba(201,216,255,.35)) border-box}
+.notice{border-color:rgba(240,165,90,.45)}
+.notice li::marker{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid #EE7E57;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn.solid{background:linear-gradient(120deg,#F0A55A,#EE7E57 60%,#E5484D);color:#1b1206}
+.btn.solid:hover{box-shadow:0 0 34px rgba(229,72,77,.45);transform:translateY(-1px)}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:15px;color:var(--star);font-weight:600}
+input,select{font:16px Manrope,sans-serif;color:var(--star);background:var(--bg);border:1px solid #3a4677;border-radius:12px;min-height:50px;padding:0 14px;width:100%}
+textarea{font:16px/1.5 Manrope,sans-serif;color:var(--star);background:var(--bg);border:1px solid #3a4677;border-radius:12px;padding:12px 14px;width:100%;resize:vertical;min-height:110px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--text);font-size:15px}
+.check input{width:20px;min-height:20px;margin-top:3px;flex:none;accent-color:var(--amber)}
+.opt{font-weight:400;color:var(--haze)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{font-size:15px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(240,165,90,.08);color:#FBE3C4}
+.note{font-size:14px;color:var(--haze)}
+.steps{list-style:none;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;margin:0}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(156,123,255,.5);color:#D9CEFF;font-weight:700;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--haze);font-size:14px;padding:32px max(5vw,16px) calc(32px + env(safe-area-inset-bottom,0px))}
+footer .in{max-width:1080px;margin:0 auto;display:grid;gap:8px}
+footer a{color:var(--haze)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="mark" href="index.html"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 5 Q 14 2 26 14" fill="none" stroke="#C9D8FF" stroke-opacity=".6" stroke-width="1"/><circle cx="5" cy="5" r="2.6" fill="#C9D8FF"/><circle cx="26" cy="14" r="5.5" fill="#F0A55A"/></svg>POLLUX</a><a href="index.html">Back to the site</a></div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+    <p class="eyebrow">By invitation</p>
+  <h1>The Pollux prototype.</h1>
+  <p class="lede">A working build of the Pollux member app that you can use yourself. Choose one of the invented members, pick a day, and try every screen: the Atlas, the day's summary, the next doctor's visit, the insurance benefits review, the timeline and the assistant.</p>
+  <div class="chips"><span class="chip">Invented members only</span><span class="chip">Adults 18 and over</span><span class="chip">Not medical advice</span></div>
+</div></section>
+
+<section class="band alt" id="open"><div class="wrap two">
+  <div class="panel notice">
+    <h2>Before you open it</h2>
+    <ul>
+      <li><b>Every person in it is invented.</b> No real health record is inside, and you should not type in real health information, yours or anyone else's.</li>
+      <li><b>It is not medical advice.</b> The prototype does not diagnose, treat or replace a clinician, and nothing in it has been reviewed by one yet.</li>
+      <li><b>The assistant is not an emergency service.</b> Its emergency stop is unproven and it may not recognize an emergency. In an emergency, call 911.</li>
+      <li><b>It is an early build.</b> Its content is built around one health picture, so some screens are thin for some of the invented members. The coach and the check-ins use fixed sample replies. The records for invented children are a preview of a planned children's version, which is not built.</li>
+      <li><b>We record how the prototype is used.</b> We record when you sign in and which screens and invented members you open, linked to your email address. What you type stays in your browser and is not sent to us.</li>
+    </ul>
+  </div>
+  <div class="panel glow">
+    <h2>Have an invitation?</h2>
+    <ol class="steps">
+      <li><span>Press the button below. It opens the prototype's own locked address.</span></li>
+      <li><span>Enter the email address we invited. A one-time code is sent to that address.</span></li>
+      <li><span>Type the code. The prototype opens, and you stay signed in on that browser for a while.</span></li>
+    </ol>
+    <div><a class="btn solid" id="open-btn" href="#request" aria-disabled="true" data-umami-event="Prototype open click">Open the prototype</a></div>
+    <p class="note" id="open-note">Invitations are not open yet. Request access below and we will write to you.</p>
+    <p class="note">Access is personal. Please do not pass your invitation on; ask us to invite your colleague instead.</p>
+  </div>
+</div></section>
+
+<section class="band" id="yours"><div class="wrap">
+  <h2>With your own record.</h2>
+  <p class="lede">The prototype shows invented people. The finished product is planned to work from your own record. You would connect the sources you choose, such as your patient portals and Apple Health, and the Atlas would open on your own conditions, medicines and results, each shown with its source. Each day it would tell you what changed and what is worth doing, and it would point out a number that is moving in a way that is unusual for you, with a question to take to your doctor. Before a visit it would put what changed and what to ask on one page, and it would show the benefits in your health plan that you have not yet used. Pollux identifies and explains, and your clinicians decide treatment. That version is not yet available.</p>
+</div></section>
+
+<section class="band alt" id="request"><div class="wrap two">
+  <div>
+    <h2>Request access.</h2>
+    <p class="lede">Tell us who you are and we will reply by email. If we invite you, the email address you give here is the one you will sign in with.</p>
+    <p class="note" style="margin-top:18px">Prefer email? Write to <a href="mailto:hello@pollux.health" data-umami-event="Email hello click (prototype)">hello@pollux.health</a>. Please do not send health information. How we handle your details: <a href="privacy.html">privacy notice</a>.</p>
+    <p class="note" style="margin-top:10px">This website is for information only. It is not an offer to sell, or a solicitation of an offer to buy, any security.</p>
+  </div>
+  <div class="panel">
+    <form id="acc-form" novalidate>
+      <label for="a-name">Name<input id="a-name" name="name" autocomplete="name" maxlength="120" required></label>
+      <label for="a-email">Email<input id="a-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label for="a-org"><span>Organization <span class="opt">(optional)</span></span><input id="a-org" name="org" autocomplete="organization" maxlength="160"></label>
+      <label for="a-role">I am asking
+        <select id="a-role" name="role" required>
+          <option value="">Choose one</option>
+          <option>As an investor</option>
+          <option>As a clinician or practice</option>
+          <option>As an employer or health plan</option>
+          <option>As a possible partner</option>
+          <option>For another reason</option>
+        </select></label>
+      <label for="a-msg"><span>Anything we should know <span class="opt">(optional)</span></span><textarea id="a-msg" name="message" rows="4" maxlength="3000"></textarea></label>
+      <label class="check" for="a-ok"><input id="a-ok" type="checkbox" required><span>I understand that the prototype runs on invented members, is not medical advice, and that Pollux Health may email me about my request, as set out in the <a href="privacy.html">privacy notice</a>.</span></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div><button class="btn solid" type="submit">Request access</button></div>
+      <p class="status" id="a-status" role="status" hidden></p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>© 2026 Pollux Health Inc., a Florida corporation.</p>
+  <p>Pollux is in development and is not yet available. It does not diagnose, treat or give medical advice, and it does not replace your clinician. In an emergency, call 911.</p>
+  <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy notice</a> · <a href="consumer-health-data.html">Consumer Health Data Privacy Policy</a></p>
+</div></footer>
+
+<script>
+{
+  const PROTO_URL = 'https://pollux-prototype.pages.dev/';
+  const FORMS_URL = 'https://script.google.com/macros/s/AKfycbzF8Gykslh3M3Fc3oWOCiVsivKgEvLOUz6DgoL1lFC2HU19-uP_o2NV_xSU-2PzeKF6/exec';
+  const stat = name => { try { if (window.umami) window.umami.track(name); } catch (err) {} };
+  const open = document.getElementById('open-btn'), note = document.getElementById('open-note');
+  if (PROTO_URL) {
+    open.href = PROTO_URL; open.removeAttribute('aria-disabled'); open.rel = 'noopener';
+    note.textContent = 'You will be asked for the email address we invited. No password is needed.';
+  }
+  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const ATTR = (() => {
+    const a = {};
+    try {
+      const q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { const v = (q.get(k) || '').trim().slice(0, 80); if (v) a[k] = v; });
+      const r = document.referrer ? new URL(document.referrer).hostname : '';
+      if (r && r !== location.hostname) a.ref = r.slice(0, 120);
+    } catch (err) {}
+    return a;
+  })();
+  const form = document.getElementById('acc-form');
+  const status = document.getElementById('a-status'), btn = form.querySelector('button[type=submit]'), label = btn.textContent;
+  const opened = Date.now();
+  form.addEventListener('focusin', () => stat('Prototype access form started'), {once: true});
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = {name: form.querySelector('#a-name').value.trim(), email: form.querySelector('#a-email').value.trim(), org: form.querySelector('#a-org').value.trim(),
+      role: form.querySelector('#a-role').value, message: form.querySelector('#a-msg').value.trim(), consent: form.querySelector('#a-ok').checked ? 'yes' : ''};
+    status.hidden = false;
+    if (!d.name || !isEmail(d.email) || !d.role || !d.consent) { status.textContent = 'Please add your name, a valid email, how you are asking, and tick the box.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = 'Sending…';
+    const body = new URLSearchParams({...d, ...ATTR, form: 'access', website: form.querySelector('[name=website]').value, elapsed: String(Date.now() - opened), page: (location.hostname || 'preview') + '/prototype'});
+    try {
+      const r = await fetch(FORMS_URL, {method: 'POST', body});
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'failed');
+      form.reset(); status.textContent = 'Thank you. Your request has reached us, and we will reply by email.'; stat('Prototype access request');
+    } catch (err) {
+      status.textContent = (err && err.message === 'invalid') ? 'Please check the details and try again.' : 'Sorry, that did not go through. Please try again in a moment, or write to us at hello@pollux.health.';
+    } finally { btn.disabled = false; btn.textContent = label; }
+  });
+}
+</script>
+</body>
+</html>
