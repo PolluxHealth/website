@@ -13,6 +13,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%224%22 fill=%22%23C9D8FF%22/%3E%3Ccircle cx=%2222%22 cy=%2222%22 r=%229%22 fill=%22%23F0A55A%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Consumer Health Data Privacy Policy · Pollux Health</title>
+<script>(function(){var K='pollux-theme',d=document.documentElement,m=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+function pref(){try{var s=localStorage.getItem(K);return s==='light'||s==='dark'?s:'system'}catch(e){return 'system'}}
+function apply(){var p=pref(),t=p==='system'?(m&&m.matches?'light':'dark'):p;d.setAttribute('data-theme',t);d.setAttribute('data-theme-pref',p);
+var c=document.querySelector('meta[name=theme-color]');if(c)c.setAttribute('content',t==='light'?'#FAF8F4':'#080617');
+var b=document.querySelectorAll('[data-appear]');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',String(b[i].getAttribute('data-appear')===p));
+var g=document.getElementById('theme-t');if(g)g.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode');}
+window.polluxTheme={set:function(v){try{v==='system'?localStorage.removeItem(K):localStorage.setItem(K,v)}catch(e){}apply()},
+toggle:function(){this.set(d.getAttribute('data-theme')==='light'?'dark':'light')},apply:apply};
+apply();if(m){m.addEventListener?m.addEventListener('change',apply):m.addListener&&m.addListener(apply)}
+document.addEventListener('DOMContentLoaded',function(){apply();var g=document.getElementById('theme-t');if(g)g.addEventListener('click',function(){polluxTheme.toggle()});
+var b=document.querySelectorAll('[data-appear]');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){polluxTheme.set(this.getAttribute('data-appear'))})});})();
+</script>
 <meta name="description" content="How Pollux Health handles consumer health data under Washington, Nevada and Connecticut law.">
 
 <style>
@@ -37,10 +49,123 @@ li{margin-bottom:6px}
 .pending{font-size:13px;color:#FBE3C4;background:#3a2a14;border-radius:6px;padding:2px 8px;white-space:nowrap}
 footer{border-top:1px solid var(--line);color:var(--haze);font-size:14px;padding:32px max(5vw,16px) calc(32px + env(safe-area-inset-bottom,0px))}
 footer .in{max-width:780px;margin:0 auto}
+
+
+:root[data-theme=light][data-theme]{color-scheme:light;
+ --bg:#FAF8F4;--deep:#FFFFFF;--deep2:#F1EEFA;--line:#DED8EE;
+ --star:#17133A;--text:#2E2B4F;--haze:#5E6180;
+ --amber:#A3530F;--ice:#2F49A6;--violet:#5B3FD0;--ember:#B8262D}
+
+
+:root[data-theme=light][data-theme] body{background:var(--bg)}
+:root[data-theme=light][data-theme] nav{background:rgba(250,248,244,.86);border-bottom-color:var(--line)}
+:root[data-theme=light][data-theme] .band.alt{background-image:radial-gradient(ellipse 60% 70% at 100% 0,rgba(156,123,255,.12),transparent 70%),linear-gradient(180deg,#F1EEFA,#FAF8F4)}
+:root[data-theme=light][data-theme] .statement{background:radial-gradient(ellipse 70% 80% at 50% 125%,rgba(229,72,77,.16),rgba(156,123,255,.10) 45%,rgba(250,248,244,0) 70%),var(--bg)}
+:root[data-theme=light][data-theme] .coachband{background:radial-gradient(ellipse 55% 65% at 22% 50%,rgba(156,123,255,.12),rgba(229,72,77,.04) 50%,rgba(250,248,244,0) 75%),var(--bg)}
+:root[data-theme=light][data-theme] footer{background:linear-gradient(180deg,#FAF8F4,#F1EEFA)}
+
+
+:root[data-theme=light][data-theme] .big span{background:linear-gradient(90deg,#B0581A,#C8432F 55%,#B8262D);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:none}
+:root[data-theme=light][data-theme] .stat b,:root[data-theme=light][data-theme] .fact b{text-shadow:none}
+:root[data-theme=light][data-theme] .stat{background:linear-gradient(160deg,rgba(240,165,90,.14),#FFFFFF 55%)}
+:root[data-theme=light][data-theme] .chart{background:radial-gradient(ellipse at 70% 40%,rgba(240,165,90,.10),#FFFFFF 60%)}
+
+
+:root[data-theme=light][data-theme] .glow{background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(140deg,rgba(240,165,90,.9),rgba(229,72,77,.5) 28%,rgba(156,123,255,.5) 62%,rgba(47,73,166,.3)) border-box;box-shadow:0 10px 30px rgba(40,30,90,.06)}
+:root[data-theme=light][data-theme] .panel,:root[data-theme=light][data-theme] .faq details,:root[data-theme=light][data-theme] .det>div,:root[data-theme=light][data-theme] .how a{box-shadow:0 6px 22px rgba(40,30,90,.05)}
+:root[data-theme=light][data-theme] .how a:hover{box-shadow:0 18px 40px rgba(40,30,90,.12),0 0 30px rgba(240,165,90,.12)}
+:root[data-theme=light][data-theme] .guard{background:rgba(47,73,166,.05)}
+:root[data-theme=light][data-theme] .ico{background:rgba(240,165,90,.12);border-color:rgba(196,102,28,.35)}
+:root[data-theme=light][data-theme] .hits li{background:rgba(47,73,166,.04)}
+:root[data-theme=light][data-theme] .hits b{color:#5B3FD0}
+:root[data-theme=light][data-theme] .dots i{background:#DED8EE}
+:root[data-theme=light][data-theme] .dots i.d{background:#E0883A;box-shadow:none}
+:root[data-theme=light][data-theme] .dots i.a{box-shadow:none}
+:root[data-theme=light][data-theme] .status{color:var(--star);background:rgba(240,165,90,.12)}
+:root[data-theme=light][data-theme] .pending{color:#7A3E0A;background:#FCE9D2}
+:root[data-theme=light][data-theme] .lg-ok{background:#2F49A6;box-shadow:none}
+:root[data-theme=light][data-theme] .lg-w{background:#C4661C;box-shadow:none}
+
+
+:root[data-theme=light][data-theme] .btn.solid:hover{box-shadow:0 8px 26px rgba(229,72,77,.28)}
+:root[data-theme=light][data-theme] .btn.ghost{border-color:#BDB2E4;background:rgba(91,63,208,.05)}
+:root[data-theme=light][data-theme] .btn.ghost:hover{border-color:#5B3FD0}
+:root[data-theme=light][data-theme] .chip,:root[data-theme=light][data-theme] .sys span,:root[data-theme=light][data-theme] .sys button{border-color:rgba(91,63,208,.32);background:rgba(91,63,208,.06);color:#4A33B0}
+:root[data-theme=light][data-theme] .sys button[aria-pressed=true],:root[data-theme=light][data-theme] .stage.now .dot{background:linear-gradient(120deg,#F0A55A,#EE7E57 60%,#E5484D);color:#1b1206;border-color:#EE7E57;box-shadow:0 6px 18px rgba(229,72,77,.25)}
+:root[data-theme=light][data-theme] .myth{color:#4A33B0;border-top-color:rgba(91,63,208,.2)}
+:root[data-theme=light][data-theme] .myth::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M5 5 Q 14 2 26 14' fill='none' stroke='%235B3FD0' stroke-opacity='.6'/%3E%3Ccircle cx='5' cy='5' r='2.6' fill='%235B3FD0'/%3E%3Ccircle cx='26' cy='14' r='5.5' fill='%23E0883A'/%3E%3C/svg%3E")}
+:root[data-theme=light][data-theme] .ladder::after{background:#F0A55A;box-shadow:0 0 10px rgba(240,165,90,.7)}
+:root[data-theme=light][data-theme] .pt::before,:root[data-theme=light][data-theme] .vals div::before{background:#E0883A;box-shadow:none}
+
+
+:root[data-theme=light][data-theme] input,:root[data-theme=light][data-theme] select,:root[data-theme=light][data-theme] textarea{background:#FFFFFF;border-color:#C9C2E3}
+
+
+:root[data-theme=light][data-theme] .phone{background:linear-gradient(150deg,#ECE7F8,#D3CAEC);box-shadow:0 0 0 1px #CFC6EA,0 30px 70px rgba(40,30,90,.18),0 0 90px rgba(240,165,90,.14)}
+:root[data-theme=light][data-theme] .screen{background:#FCFBFF}
+:root[data-theme=light][data-theme] .card,:root[data-theme=light][data-theme] .mini{background:#F4F1FC;border-color:#E2DCF2}
+:root[data-theme=light][data-theme] .bub.ai{background:#F4F1FC;border-color:#E2DCF2}
+:root[data-theme=light][data-theme] .bub.me{background:rgba(240,165,90,.14);border-color:rgba(196,102,28,.35)}
+:root[data-theme=light][data-theme] .readout{background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(40,30,90,.10)}
+:root[data-theme=light][data-theme] .readout .st,:root[data-theme=light][data-theme] .readout .gain b{background:rgba(47,73,166,.10)}
+:root[data-theme=light][data-theme] .readout .st.watch{background:rgba(240,165,90,.18)}
+
+
+:root[data-theme=light][data-theme] .menu .top:hover,:root[data-theme=light][data-theme] .menu .top[aria-expanded=true],:root[data-theme=light][data-theme] .dl a:hover,:root[data-theme=light][data-theme] .dl a:focus-visible{background:rgba(91,63,208,.07)}
+:root[data-theme=light][data-theme] .drop{background:rgba(255,255,255,.97);box-shadow:0 24px 60px rgba(40,30,90,.16),0 0 0 1px rgba(91,63,208,.06)}
+:root[data-theme=light][data-theme] .sheet{background:rgba(250,248,244,.97)}
+:root[data-theme=light][data-theme] .burger{background:#FFFFFF}
+:root[data-theme=light][data-theme] .rail a{border-color:rgba(47,73,166,.4)}
+:root[data-theme=light][data-theme] .rail a.on{background:#E0883A;border-color:#E0883A;box-shadow:none}
+:root[data-theme=light][data-theme] .rail em{background:rgba(255,255,255,.96)}
+:root[data-theme=light][data-theme] .totop{background:rgba(255,255,255,.94)}
+:root[data-theme=light][data-theme] .d1{background:#E0883A;box-shadow:none}
+:root[data-theme=light][data-theme] .d2{box-shadow:none}
+:root[data-theme=light][data-theme] .d3{background:#6A4CE0;box-shadow:none}
+:root[data-theme=light][data-theme] .d4{box-shadow:none}
+
+
+:root[data-theme=light][data-theme] .hero{background:radial-gradient(ellipse 50% 60% at 96% 104%,rgba(229,72,77,.12),rgba(229,72,77,0) 70%),radial-gradient(ellipse at 72% 45%,#EAE2FF 0,#F4F0FC 42%,#FAF8F4 80%)}
+:root[data-theme=light][data-theme] .atlas{background:radial-gradient(ellipse 46% 52% at 50% 46%,rgba(156,123,255,.14),rgba(229,72,77,.05) 55%,rgba(250,248,244,0) 75%)}
+:root[data-theme=light][data-theme] #atlas-gl{filter:invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.08)}
+
+
+:root[data-theme=light][data-theme] [fill="#C9D8FF"],:root[data-theme=light][data-theme] [fill="#DCE6FF"],:root[data-theme=light][data-theme] [fill="#EEF3FF"]{fill:#2F49A6}
+:root[data-theme=light][data-theme] [stroke="#C9D8FF"]{stroke:#2F49A6}
+:root[data-theme=light][data-theme] [fill="#F3F0EA"]{fill:#17133A}
+:root[data-theme=light][data-theme] [fill="#9AA6C3"]{fill:#5E6180}
+:root[data-theme=light][data-theme] [stroke="#9AA6C3"]{stroke:#5E6180}
+:root[data-theme=light][data-theme] [fill="#F0A55A"]{fill:#A85512}
+:root[data-theme=light][data-theme] [stroke="#F0A55A"]{stroke:#C4661C}
+:root[data-theme=light][data-theme] [fill="#E58A7A"]{fill:#C8432F}
+:root[data-theme=light][data-theme] [stroke="#E58A7A"]{stroke:#C8432F}
+:root[data-theme=light][data-theme] [fill="#9C7BFF"]{fill:#6A4CE0}
+:root[data-theme=light][data-theme] [fill="#C4B4FF"]{fill:#5B3FD0}
+:root[data-theme=light][data-theme] [stroke="#263055"]{stroke:#DED8EE}
+:root[data-theme=light][data-theme] [fill="#070B17"]{fill:#FFFFFF}
+:root[data-theme=light][data-theme] [stop-color="#C9D8FF"]{stop-color:#2F49A6}
+:root[data-theme=light][data-theme] [stop-color="#F0A55A"]{stop-color:#C4661C}
+
+
+.theme-t{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(201,216,255,.04);color:var(--star);cursor:pointer;display:grid;place-items:center;padding:0;flex:none}
+.theme-t:hover{border-color:var(--amber)}
+.theme-t svg{width:20px;height:20px}
+.theme-t .i-sun{display:none}
+:root[data-theme=light] .theme-t{background:#FFFFFF}
+:root[data-theme=light] .theme-t .i-sun{display:block}
+:root[data-theme=light] .theme-t .i-moon{display:none}
+.appear{justify-self:start;display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;margin-top:12px}
+.appear button{font:600 13px Manrope,sans-serif;color:var(--haze);background:none;border:0;border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer}
+.appear button[aria-pressed=true]{background:var(--deep2);color:var(--star)}
+@media(prefers-reduced-motion:no-preference){body,nav,.panel,.card,.faq details{transition:background-color .3s,color .3s,border-color .3s}}
+:root[data-theme=light][data-theme] .eyebrow{color:#5B3FD0}
+.navr .btn{white-space:nowrap}
+@media(max-width:440px){.navr{gap:8px}.navr .btn.sm{padding:0 14px;font-size:14px}.theme-t{width:40px;height:40px}.mark{letter-spacing:.3em}}
+:root[data-theme=light][data-theme] .steps li::before{color:#5B3FD0;border-color:rgba(91,63,208,.4)}
 </style>
 </head>
 <body>
-<nav><div class="in"><a class="mark" href="index.html"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 5 Q 14 2 26 14" fill="none" stroke="#C9D8FF" stroke-opacity=".6" stroke-width="1"/><circle cx="5" cy="5" r="2.6" fill="#C9D8FF"/><circle cx="26" cy="14" r="5.5" fill="#F0A55A"/></svg>POLLUX</a><a href="index.html">Back to the site</a></div></nav>
+<nav><div class="in"><a class="mark" href="index.html"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 5 Q 14 2 26 14" fill="none" stroke="#C9D8FF" stroke-opacity=".6" stroke-width="1"/><circle cx="5" cy="5" r="2.6" fill="#C9D8FF"/><circle cx="26" cy="14" r="5.5" fill="#F0A55A"/></svg>POLLUX</a><span style="display:flex;align-items:center;gap:14px"><button type="button" class="theme-t" id="theme-t" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a href="index.html">Back to the site</a></span></div></nav>
 
 <main class="band"><div class="wrap">
   <h1>Consumer Health Data Privacy Policy</h1>
@@ -80,6 +205,6 @@ footer .in{max-width:780px;margin:0 auto}
   <p>If we change this policy, we will post the new version here with its date. Pollux Health Inc., a Florida corporation, 11920 Hedgestone Ct, Naples, FL 34119. Email <a href="mailto:privacy@pollux.health"><b>privacy@pollux.health</b></a>.</p>
 </div></main>
 
-<footer><div class="in">© 2026 Pollux Health Inc.</div></footer>
+<footer><div class="in">© 2026 Pollux Health Inc.</div><div class="wrap"><div class="appear" role="group" aria-label="Appearance"><button type="button" data-appear="system" aria-pressed="false">Match my device</button><button type="button" data-appear="light" aria-pressed="false">Light</button><button type="button" data-appear="dark" aria-pressed="false">Dark</button></div></div></footer>
 </body>
 </html>
